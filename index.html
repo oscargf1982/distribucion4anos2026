@@ -9,12 +9,9 @@
 
   :root {
     --morado: #4a4466;
-    --morado-light: #f0eff5;
     --verde: #7a9e8a;
-    --verde-light: #eef4f1;
     --rojo: #c0392b;
     --naranja: #e05c3a;
-    --acento: #c0392b;
     --gris: #f7f6f4;
     --texto: #1a1a1a;
     --borde: #e0dedd;
@@ -24,7 +21,6 @@
 
   body {
     font-family: 'Source Sans 3', sans-serif;
-    font-weight: 400;
     background: #ebe8e4;
     color: var(--texto);
     padding: 40px 20px;
@@ -39,7 +35,6 @@
     overflow: hidden;
   }
 
-  /* CABECERA */
   .header {
     background: var(--morado);
     color: white;
@@ -49,359 +44,151 @@
     align-items: center;
     gap: 28px;
   }
-  .header-logo {
-    flex-shrink: 0;
-    background: white;
-    border-radius: 6px;
-    padding: 8px 14px;
-  }
-  .header-logo img {
-    height: 52px;
-    display: block;
-  }
-  .header-divider {
-    width: 2px;
-    height: 52px;
-    background: rgba(255,255,255,0.25);
-    flex-shrink: 0;
-  }
-  .header-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.55rem;
-    letter-spacing: 0.02em;
-    margin-bottom: 5px;
-  }
-  .header-text p {
-    font-size: 0.85rem;
-    opacity: 0.7;
-    font-weight: 300;
-  }
+  .header-logo { flex-shrink:0; background:white; border-radius:6px; padding:8px 14px; }
+  .header-logo img { height:52px; display:block; }
+  .header-divider { width:2px; height:52px; background:rgba(255,255,255,0.25); flex-shrink:0; }
+  .header-text h1 { font-family:'Playfair Display',serif; font-size:1.55rem; letter-spacing:.02em; margin-bottom:5px; }
+  .header-text p { font-size:.85rem; opacity:.7; font-weight:300; }
 
-  /* ESTADÍSTICAS GLOBALES */
-  .stats-global {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid var(--borde);
-    background: var(--gris);
-  }
-  .stat-item {
-    flex: 1;
-    padding: 16px 20px;
+  .stats-global { display:flex; background:var(--gris); border-bottom:1px solid var(--borde); }
+  .stat-item { flex:1; padding:16px 20px; text-align:center; border-right:1px solid var(--borde); }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; color:var(--morado); line-height:1; }
+  .stat-label { font-size:.72rem; color:#777; text-transform:uppercase; letter-spacing:.08em; margin-top:3px; }
+
+  /* drag hint banner */
+  .drag-hint {
+    background: #fffbeb;
+    border-bottom: 1px solid #fde68a;
+    padding: 8px 20px;
+    font-size: .78rem;
+    color: #92400e;
     text-align: center;
-    border-right: 1px solid var(--borde);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    color: var(--morado);
-    line-height: 1;
-  }
-  .stat-label {
-    font-size: 0.72rem;
-    color: #777;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 3px;
-  }
-
-  /* GRUPOS */
-  .grupos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .grupo { padding: 24px 28px; }
-  .grupo:first-child { border-right: 2px solid var(--borde); }
-
-  .grupo-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 14px;
-    border-bottom: 3px solid var(--rojo);
-  }
-  .grupo-letra {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: white;
-    flex-shrink: 0;
+    gap: 8px;
   }
-  .grupo-a .grupo-letra { background: var(--morado); }
-  .grupo-b .grupo-letra { background: var(--verde); }
+  .drag-hint svg { flex-shrink: 0; }
 
-  .grupo-titulo h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.1rem;
-    color: var(--texto);
-  }
-  .grupo-titulo p { font-size: 0.8rem; color: #777; margin-top: 2px; }
+  .grupos { display:grid; grid-template-columns:1fr 1fr; }
+  .grupo { padding:24px 28px; }
+  .grupo:first-child { border-right:2px solid var(--borde); }
 
-  /* PILLS */
-  .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
-  .pill {
-    padding: 2px 9px;
-    border-radius: 20px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-  }
-  .pill-neno { background: #dde8f5; color: var(--morado); }
-  .pill-nena { background: #fde8e4; color: var(--rojo); }
-  .pill-t { background: #f0ede8; color: #555; }
+  .grupo-header { display:flex; align-items:center; gap:12px; margin-bottom:16px; padding-bottom:14px; border-bottom:3px solid var(--rojo); }
+  .grupo-letra { width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:white; flex-shrink:0; }
+  .grupo-a .grupo-letra { background:var(--morado); }
+  .grupo-b .grupo-letra { background:var(--verde); }
+  .grupo-titulo h2 { font-family:'Playfair Display',serif; font-size:1.1rem; }
+  .grupo-titulo p { font-size:.8rem; color:#777; margin-top:2px; }
 
-  /* TABLA */
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-  thead tr { background: #f4f3f0; border-bottom: 2px solid var(--borde); }
-  thead th {
-    padding: 7px 9px;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #666;
-  }
-  tbody tr { border-bottom: 1px solid #f0eeec; }
-  tbody tr:hover { background: #faf9f7; }
-  tbody td { padding: 6px 9px; vertical-align: middle; }
+  .pills { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px; }
+  .pill { padding:2px 9px; border-radius:20px; font-size:.72rem; font-weight:600; }
+  .pill-neno { background:#dde8f5; color:var(--morado); }
+  .pill-nena { background:#fde8e4; color:var(--rojo); }
+  .pill-t    { background:#f0ede8; color:#555; }
+  .pill.warn { background:#fef3c7; color:#92400e; }
 
-  .neno-row td:first-child { border-left: 3px solid #8fa8cc; }
-  .nena-row td:first-child { border-left: 3px solid #d98a80; }
+  table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  thead tr { background:#f4f3f0; border-bottom:2px solid var(--borde); }
+  thead th { padding:7px 9px; text-align:left; font-weight:600; font-size:.7rem; text-transform:uppercase; letter-spacing:.07em; color:#666; }
+  tbody tr { border-bottom:1px solid #f0eeec; cursor:grab; transition: background .15s, opacity .2s, transform .15s; }
+  tbody tr:hover { background:#f5f3ff; }
+  tbody tr:active { cursor:grabbing; }
+  tbody td { padding:6px 9px; vertical-align:middle; user-select:none; }
 
-  .badge {
-    display: inline-block;
-    padding: 1px 7px;
-    border-radius: 10px;
-    font-size: 0.68rem;
-    font-weight: 600;
+  .neno-row td:first-child { border-left:3px solid #8fa8cc; }
+  .nena-row td:first-child { border-left:3px solid #d98a80; }
+
+  /* drag states */
+  tr.dragging { opacity:.4; background:#e8e5ff !important; }
+  tr.drag-over { background:#d1fae5 !important; outline:2px dashed var(--verde); outline-offset:-2px; }
+
+  .badge { display:inline-block; padding:1px 7px; border-radius:10px; font-size:.68rem; font-weight:600; white-space:nowrap; }
+  .badge-gitano    { background:#fef3c7; color:#92400e; }
+  .badge-inmigrante{ background:#d8f0e4; color:#1a5c3a; }
+  .badge-neno      { background:#dde8f5; color:var(--morado); }
+  .badge-nena      { background:#fde8e4; color:var(--rojo); }
+
+  .trim { display:inline-block; width:22px; height:22px; border-radius:4px; text-align:center; line-height:22px; font-size:.7rem; font-weight:700; color:white; }
+  .t1 { background:var(--morado); }
+  .t2 { background:var(--verde); }
+  .t3 { background:var(--naranja); }
+  .t4 { background:var(--rojo); }
+
+  /* toast */
+  #toast {
+    position:fixed; bottom:80px; left:50%; transform:translateX(-50%) translateY(20px);
+    background:#1a1a1a; color:white; padding:10px 20px; border-radius:20px;
+    font-size:.82rem; opacity:0; transition:opacity .3s, transform .3s; pointer-events:none; z-index:999;
     white-space: nowrap;
   }
-  .badge-gitano  { background: #fef3c7; color: #92400e; }
-  .badge-inmigrante { background: #d8f0e4; color: #1a5c3a; }
-  .badge-neno { background: #dde8f5; color: var(--morado); }
-  .badge-nena { background: #fde8e4; color: var(--rojo); }
+  #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
-  .trim {
-    display: inline-block;
-    width: 22px; height: 22px;
-    border-radius: 4px;
-    text-align: center; line-height: 22px;
-    font-size: 0.7rem; font-weight: 700;
-    color: white;
-  }
-  .t1 { background: var(--morado); }
-  .t2 { background: var(--verde); }
-  .t3 { background: var(--naranja); }
-  .t4 { background: var(--rojo); }
+  .criterios-section { padding:28px 40px; background:var(--gris); border-top:2px solid var(--borde); }
+  .criterios-section h3 { font-family:'Playfair Display',serif; font-size:1.18rem; color:var(--morado); margin-bottom:4px; }
+  .criterios-section .subtitulo { font-size:.83rem; color:#777; margin-bottom:20px; line-height:1.5; }
 
-  /* CRITERIOS */
-  .criterios-section {
-    padding: 28px 40px;
-    background: var(--gris);
-    border-top: 2px solid var(--borde);
-  }
-  .criterios-section h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.18rem;
-    color: var(--morado);
-    margin-bottom: 4px;
-  }
-  .criterios-section .subtitulo {
-    font-size: 0.83rem;
-    color: #777;
-    margin-bottom: 20px;
-    line-height: 1.5;
-  }
+  .criterios-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:22px; }
+  .criterio-card { background:white; border-radius:5px; padding:14px 18px; border-left:4px solid var(--rojo); box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .criterio-card h4 { font-weight:600; font-size:.85rem; color:var(--morado); margin-bottom:4px; }
+  .criterio-card p  { font-size:.8rem; color:#555; line-height:1.5; }
 
-  .criterios-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    margin-bottom: 22px;
-  }
-  .criterio-card {
-    background: white;
-    border-radius: 5px;
-    padding: 14px 18px;
-    border-left: 4px solid var(--rojo);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  }
-  .criterio-card h4 {
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--morado);
-    margin-bottom: 4px;
-  }
-  .criterio-card p { font-size: 0.8rem; color: #555; line-height: 1.5; }
+  .comparativa { background:white; border-radius:5px; overflow:hidden; box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .comparativa table { width:100%; border-collapse:collapse; font-size:.83rem; }
+  .comparativa thead tr { background:var(--morado); }
+  .comparativa thead th { padding:9px 14px; text-align:center; font-weight:600; font-size:.76rem; text-transform:uppercase; letter-spacing:.06em; color:white; }
+  .comparativa thead th:first-child { text-align:left; }
+  .comparativa tbody tr { border-bottom:1px solid #f0eeec; cursor:default; }
+  .comparativa tbody tr:hover { background:inherit; }
+  .comparativa tbody td { padding:8px 14px; text-align:center; font-size:.83rem; }
+  .comparativa tbody td:first-child { text-align:left; font-weight:600; color:#444; }
+  .ok   { color:#1a5c3a; font-weight:700; }
+  .warn-cell { color:#92400e; font-weight:700; }
+  .val-a { color:var(--morado); font-weight:700; }
+  .val-b { color:var(--verde);  font-weight:700; }
 
-  /* TABLA COMPARATIVA */
-  .comparativa {
-    background: white;
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  }
-  .comparativa table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
-  .comparativa thead tr { background: var(--morado); }
-  .comparativa thead th {
-    padding: 9px 14px;
-    text-align: center;
-    font-weight: 600;
-    font-size: 0.76rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: white;
-  }
-  .comparativa thead th:first-child { text-align: left; }
-  .comparativa tbody tr { border-bottom: 1px solid #f0eeec; }
-  .comparativa tbody td { padding: 8px 14px; text-align: center; font-size: 0.83rem; }
-  .comparativa tbody td:first-child { text-align: left; font-weight: 600; color: #444; }
-  .ok { color: #1a5c3a; font-weight: 700; }
-  .val-a { color: var(--morado); font-weight: 700; }
-  .val-b { color: var(--verde); font-weight: 700; }
+  .footer { padding:14px 40px; background:var(--morado); color:rgba(255,255,255,.55); font-size:.73rem; display:flex; justify-content:space-between; align-items:center; border-top:3px solid var(--naranja); }
+  .footer span { color:rgba(255,255,255,.85); }
+  .footer .accent { color:#f4a58a; font-weight:600; }
 
-  /* PIE */
-  .footer {
-    padding: 14px 40px;
-    background: var(--morado);
-    color: rgba(255,255,255,0.55);
-    font-size: 0.73rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 3px solid var(--naranja);
-  }
-  .footer span { color: rgba(255,255,255,0.85); }
-  .footer .accent { color: #f4a58a; font-weight: 600; }
+  .print-btn { position:fixed; bottom:20px; right:16px; background:var(--rojo); color:white; border:none; padding:10px 18px; border-radius:30px; font-family:'Source Sans 3',sans-serif; font-size:.82rem; font-weight:600; cursor:pointer; box-shadow:0 4px 16px rgba(192,57,43,.4); display:flex; align-items:center; gap:8px; transition:background .2s,transform .1s; letter-spacing:.03em; }
+  .print-btn:hover { background:#a93226; transform:translateY(-1px); }
 
-  .print-btn {
-    position: fixed;
-    bottom: 32px;
-    right: 32px;
-    background: var(--rojo);
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    border-radius: 30px;
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(192,57,43,0.4);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: background 0.2s, transform 0.1s;
-    letter-spacing: 0.03em;
-  }
-  .print-btn:hover { background: #a93226; transform: translateY(-1px); }
-  .print-btn:active { transform: translateY(0); }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 768px) {
-    body { padding: 0; background: white; }
-
-    .page { border-radius: 0; box-shadow: none; }
-
-    /* Cabecera */
-    .header {
-      padding: 16px 18px;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .header-logo img { height: 38px; }
-    .header-divider { display: none; }
-    .header-text h1 { font-size: 1.1rem; }
-    .header-text p { font-size: 0.75rem; }
-
-    /* Stats globales: 2 columnas en móvil */
-    .stats-global { flex-wrap: wrap; }
-    .stat-item {
-      flex: 1 1 33%;
-      padding: 12px 8px;
-      border-right: 1px solid var(--borde);
-      border-bottom: 1px solid var(--borde);
-    }
-    .stat-num { font-size: 1.5rem; }
-    .stat-label { font-size: 0.65rem; }
-
-    /* Grupos: una columna */
-    .grupos { grid-template-columns: 1fr; }
-    .grupo:first-child {
-      border-right: none;
-      border-bottom: 3px solid var(--borde);
-    }
-    .grupo { padding: 18px 16px; }
-
-    /* Tabla alumnos: ocultar columna Sexo, compactar */
-    table { font-size: 0.78rem; }
-    thead th { font-size: 0.65rem; padding: 6px 6px; }
-    tbody td { padding: 5px 6px; }
-    /* Ocultar columna Sexo en móvil (columna 4) */
-    table thead th:nth-child(4),
-    table tbody td:nth-child(4) { display: none; }
-
-    .badge { font-size: 0.62rem; padding: 1px 5px; }
-    .trim { width: 20px; height: 20px; font-size: 0.65rem; line-height: 20px; }
-
-    /* Criterios */
-    .criterios-section { padding: 20px 16px; }
-    .criterios-grid { grid-template-columns: 1fr; gap: 10px; }
-    .criterio-card { padding: 12px 14px; }
-    .criterio-card h4 { font-size: 0.82rem; }
-    .criterio-card p { font-size: 0.77rem; }
-
-    /* Tabla comparativa */
-    .comparativa table { font-size: 0.76rem; }
-    .comparativa thead th { padding: 8px 8px; font-size: 0.68rem; }
-    .comparativa tbody td { padding: 7px 8px; }
-
-    /* Footer */
-    .footer {
-      flex-direction: column;
-      gap: 4px;
-      text-align: center;
-      padding: 14px 16px;
-    }
-
-    /* Botón imprimir */
-    .print-btn {
-      bottom: 20px;
-      right: 16px;
-      padding: 10px 18px;
-      font-size: 0.82rem;
-    }
-  }
-
-  @media (max-width: 420px) {
-    .header-text h1 { font-size: 0.95rem; }
-    .stat-item { flex: 1 1 50%; }
-    /* En pantallas muy pequeñas ocultar también Obs. si está vacía */
-    table thead th:nth-child(5),
-    table tbody td:nth-child(5):empty { display: none; }
+  @media (max-width:768px) {
+    body { padding:0; background:white; }
+    .page { border-radius:0; box-shadow:none; }
+    .header { padding:16px 18px; gap:14px; flex-wrap:wrap; }
+    .header-logo img { height:38px; }
+    .header-divider { display:none; }
+    .header-text h1 { font-size:1.1rem; }
+    .header-text p { font-size:.75rem; }
+    .stats-global { flex-wrap:wrap; }
+    .stat-item { flex:1 1 33%; border-bottom:1px solid var(--borde); }
+    .grupos { grid-template-columns:1fr; }
+    .grupo:first-child { border-right:none; border-bottom:3px solid var(--borde); }
+    .grupo { padding:18px 16px; }
+    table { font-size:.78rem; }
+    thead th { font-size:.65rem; padding:6px; }
+    tbody td { padding:5px 6px; }
+    table thead th:nth-child(4), table tbody td:nth-child(4) { display:none; }
+    .criterios-section { padding:20px 16px; }
+    .criterios-grid { grid-template-columns:1fr; }
+    .footer { flex-direction:column; gap:4px; text-align:center; padding:14px 16px; }
   }
 
   @media print {
-    .print-btn { display: none; }
-    body { background: white; padding: 0; }
-    .page { box-shadow: none; }
-    .grupos { grid-template-columns: 1fr 1fr; }
+    .print-btn, .drag-hint, #toast { display:none; }
+    body { background:white; padding:0; }
+    .page { box-shadow:none; }
+    .grupos { grid-template-columns:1fr 1fr; }
+    tbody tr { cursor:default; }
   }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- CABECERA -->
   <div class="header">
     <div class="header-logo">
       <img src="data:image/png;base64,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" alt="Logo CEIPP Monforte de Lemos">
@@ -413,159 +200,314 @@
     </div>
   </div>
 
-  <!-- ESTADÍSTICAS GLOBALES -->
   <div class="stats-global">
-    <div class="stat-item"><div class="stat-num">34</div><div class="stat-label">Total alumnado</div></div>
-    <div class="stat-item"><div class="stat-num">19</div><div class="stat-label">Nenos</div></div>
-    <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">Nenas</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-total">34</div><div class="stat-label">Total alumnado</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-nenos">19</div><div class="stat-label">Nenos</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-nenas">15</div><div class="stat-label">Nenas</div></div>
     <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">Grupos</div></div>
-    <div class="stat-item"><div class="stat-num">17</div><div class="stat-label">Alumnos/grupo</div></div>
+    <div class="stat-item"><div class="stat-num" id="stat-por-grupo">17</div><div class="stat-label">Alumnos/grupo</div></div>
   </div>
 
-  <!-- GRUPOS -->
-  <div class="grupos">
+  <div class="drag-hint">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+    Arrastra un alumno/a sobre outro para intercambialos de grupo. Os criterios actualízanse automaticamente.
+  </div>
 
-    <!-- GRUPO A -->
-    <div class="grupo grupo-a">
+  <div class="grupos">
+    <div class="grupo grupo-a" id="grupo-a">
       <div class="grupo-header">
         <div class="grupo-letra">A</div>
-        <div class="grupo-titulo"><h2>Grupo A</h2><p>17 alumnos/as</p></div>
+        <div class="grupo-titulo"><h2>Grupo A</h2><p id="subtitle-a">17 alumnos/as</p></div>
       </div>
-      <div class="pills">
-        <span class="pill pill-neno">9 nenos</span>
-        <span class="pill pill-nena">8 nenas</span>
-        <span class="pill pill-t">T1: 4</span>
-        <span class="pill pill-t">T2: 7</span>
-        <span class="pill pill-t">T3: 3</span>
-        <span class="pill pill-t">T4: 3</span>
+      <div class="pills" id="pills-a">
+        <span class="pill pill-neno" id="pill-a-nenos">9 nenos</span>
+        <span class="pill pill-nena" id="pill-a-nenas">8 nenas</span>
+        <span class="pill pill-t" id="pill-a-t1">T1: 4</span>
+        <span class="pill pill-t" id="pill-a-t2">T2: 7</span>
+        <span class="pill pill-t" id="pill-a-t3">T3: 3</span>
+        <span class="pill pill-t" id="pill-a-t4">T4: 3</span>
       </div>
       <table>
         <thead><tr><th>Nome e apelidos</th><th>Nacemento</th><th>Trim.</th><th>Sexo</th><th>Obs.</th></tr></thead>
-        <tbody>
-          <tr class="neno-row"><td>Xano Rodríguez Souto</td><td>18/01/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Mía Bouso Rodríguez</td><td>29/01/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="nena-row"><td>Nahia Álvarez Núñez</td><td>20/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Uxío Pumar González</td><td>10/03/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Arabia Hernández Romero</td><td>17/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td><span class="badge badge-gitano">Etnia gitana</span></td></tr>
-          <tr class="neno-row"><td>Ares López Fernández</td><td>26/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Eros Coutado López</td><td>06/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Vera Rodríguez Verao</td><td>23/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Ian Castro Franco</td><td>27/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Eloy Fernández Llano</td><td>19/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Martino Mera Gómez</td><td>19/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Nicolás Casares Yáñez</td><td>07/07/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Evelyn Saray Torres Castañeda</td><td>19/07/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-nena">Nena</span></td><td><span class="badge badge-inmigrante">Inmigrante</span></td></tr>
-          <tr class="nena-row"><td>Aaliyah Lopete Lopes</td><td>08/08/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Hugo Fernández Prieto</td><td>19/10/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Zoe López Estivalis</td><td>02/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="nena-row"><td>Emma Armesto Prieto</td><td>05/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+        <tbody id="tbody-a">
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="1" data-obs=""><td>Xano Rodríguez Souto</td><td>18/01/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="1" data-obs=""><td>Mía Bouso Rodríguez</td><td>29/01/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="1" data-obs=""><td>Nahia Álvarez Núñez</td><td>20/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="1" data-obs=""><td>Uxío Pumar González</td><td>10/03/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs="gitana"><td>Arabia Hernández Romero</td><td>17/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td><span class="badge badge-gitano">Etnia gitana</span></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Ares López Fernández</td><td>26/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Eros Coutado López</td><td>06/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Vera Rodríguez Verao</td><td>23/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Ian Castro Franco</td><td>27/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Eloy Fernández Llano</td><td>19/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Martino Mera Gómez</td><td>19/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="3" data-obs=""><td>Nicolás Casares Yáñez</td><td>07/07/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="3" data-obs="inmigrante"><td>Evelyn Saray Torres Castañeda</td><td>19/07/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-nena">Nena</span></td><td><span class="badge badge-inmigrante">Inmigrante</span></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="3" data-obs=""><td>Aaliyah Lopete Lopes</td><td>08/08/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="4" data-obs=""><td>Hugo Fernández Prieto</td><td>19/10/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="4" data-obs=""><td>Zoe López Estivalis</td><td>02/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="4" data-obs=""><td>Emma Armesto Prieto</td><td>05/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
         </tbody>
       </table>
     </div>
 
-    <!-- GRUPO B -->
-    <div class="grupo grupo-b">
+    <div class="grupo grupo-b" id="grupo-b">
       <div class="grupo-header">
         <div class="grupo-letra">B</div>
-        <div class="grupo-titulo"><h2>Grupo B</h2><p>17 alumnos/as</p></div>
+        <div class="grupo-titulo"><h2>Grupo B</h2><p id="subtitle-b">17 alumnos/as</p></div>
       </div>
-      <div class="pills">
-        <span class="pill pill-neno">10 nenos</span>
-        <span class="pill pill-nena">7 nenas</span>
-        <span class="pill pill-t">T1: 3</span>
-        <span class="pill pill-t">T2: 8</span>
-        <span class="pill pill-t">T3: 2</span>
-        <span class="pill pill-t">T4: 4</span>
+      <div class="pills" id="pills-b">
+        <span class="pill pill-neno" id="pill-b-nenos">10 nenos</span>
+        <span class="pill pill-nena" id="pill-b-nenas">7 nenas</span>
+        <span class="pill pill-t" id="pill-b-t1">T1: 3</span>
+        <span class="pill pill-t" id="pill-b-t2">T2: 8</span>
+        <span class="pill pill-t" id="pill-b-t3">T3: 2</span>
+        <span class="pill pill-t" id="pill-b-t4">T4: 4</span>
       </div>
       <table>
         <thead><tr><th>Nome e apelidos</th><th>Nacemento</th><th>Trim.</th><th>Sexo</th><th>Obs.</th></tr></thead>
-        <tbody>
-          <tr class="nena-row"><td>Ariadna Teijeiro de la Fuente</td><td>10/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Liam Xacobo Tananta Soto</td><td>20/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Elián Díaz Rodríguez</td><td>23/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="nena-row"><td>Zoe Valentina López Navarro</td><td>11/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Daniel Pérez Guerra</td><td>27/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Álex Valdés González</td><td>21/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Jean Phool Alzate González</td><td>28/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td><span class="badge badge-inmigrante">Inmigrante</span></td></tr>
-          <tr class="nena-row"><td>Xana Yáñez Fernández</td><td>07/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="nena-row"><td>Sara Pérez Rodríguez</td><td>11/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="nena-row"><td>Emma Sofía Carballo Rivero</td><td>11/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="nena-row"><td>Ashley Claus Carneiro</td><td>13/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Nahel Vázquez García</td><td>16/08/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Richard Romero Jiménez</td><td>21/09/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td><span class="badge badge-gitano">Etnia gitana</span></td></tr>
-          <tr class="nena-row"><td>Zoe Sánchez Dacosta</td><td>02/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
-          <tr class="neno-row"><td>Dante Cuquejo Quintela</td><td>03/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Samuel Peñuela Palomino</td><td>28/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
-          <tr class="neno-row"><td>Jesús Adrián Palomino Palomino</td><td>29/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+        <tbody id="tbody-b">
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="1" data-obs=""><td>Ariadna Teijeiro de la Fuente</td><td>10/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="1" data-obs=""><td>Liam Xacobo Tananta Soto</td><td>20/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="1" data-obs=""><td>Elián Díaz Rodríguez</td><td>23/02/23</td><td><span class="trim t1">T1</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Zoe Valentina López Navarro</td><td>11/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Daniel Pérez Guerra</td><td>27/04/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs=""><td>Álex Valdés González</td><td>21/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="2" data-obs="inmigrante"><td>Jean Phool Alzate González</td><td>28/05/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-neno">Neno</span></td><td><span class="badge badge-inmigrante">Inmigrante</span></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Xana Yáñez Fernández</td><td>07/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Sara Pérez Rodríguez</td><td>11/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Emma Sofía Carballo Rivero</td><td>11/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="2" data-obs=""><td>Ashley Claus Carneiro</td><td>13/06/23</td><td><span class="trim t2">T2</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="3" data-obs=""><td>Nahel Vázquez García</td><td>16/08/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="3" data-obs="gitano"><td>Richard Romero Jiménez</td><td>21/09/23</td><td><span class="trim t3">T3</span></td><td><span class="badge badge-neno">Neno</span></td><td><span class="badge badge-gitano">Etnia gitana</span></td></tr>
+          <tr class="nena-row" draggable="true" data-sex="Na" data-trim="4" data-obs=""><td>Zoe Sánchez Dacosta</td><td>02/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-nena">Nena</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="4" data-obs=""><td>Dante Cuquejo Quintela</td><td>03/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="4" data-obs=""><td>Samuel Peñuela Palomino</td><td>28/11/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
+          <tr class="neno-row" draggable="true" data-sex="N" data-trim="4" data-obs=""><td>Jesús Adrián Palomino Palomino</td><td>29/12/23</td><td><span class="trim t4">T4</span></td><td><span class="badge badge-neno">Neno</span></td><td></td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- CRITERIOS Y JUSTIFICACIÓN -->
+  <!-- CRITERIOS -->
   <div class="criterios-section">
     <h3>Criterios de distribución e xustificación</h3>
     <p class="subtitulo">Conforme ao Anexo de Distribución do Alumnado das NOF do centro, aprobadas polo Consello Escolar, aplicáronse os seguintes criterios por orde de prioridade:</p>
-
     <div class="criterios-grid">
-      <div class="criterio-card">
-        <h4>1. Equilibrio por sexo — Coeducación</h4>
-        <p>Os grupos constitúense de forma mixta e equilibrada para favorecer a coeducación e a aprendizaxe cooperativa, evitando calquera discriminación por razón de sexo. Dado que o total de nenos (19) e nenas (15) é impar, a diferenza máxima dun alumno/a por grupo é inevitable e admisible.</p>
-      </div>
-      <div class="criterio-card">
-        <h4>2. Equilibrio por mes de nacemento</h4>
-        <p>Para evitar desigualdades madurativas, distribuíuse o alumnado de xeito que cada grupo teña unha representación proporcional dos catro trimestres do ano. Isto garante que ningún grupo concentre excesivamente alumnado máis maduro ou máis novo.</p>
-      </div>
-      <div class="criterio-card">
-        <h4>3. Distribución de alumnado inmigrante e de etnia xitana</h4>
-        <p>O alumnado de etnia xitana (2 alumnos) e o alumnado inmigrante (2 alumnos) distribuíuse equitativamente, con un representante de cada colectivo en cada grupo, favorecendo a integración e a diversidade cultural en ambas as dúas aulas.</p>
-      </div>
-      <div class="criterio-card">
-        <h4>4. Agrupamento heteroxéneo e non discriminatorio</h4>
-        <p>En ningún caso se realizou clasificación por coñecementos, nivel intelectual ou rendemento. Non se constituíron grupos de recuperación nin de alumnado avantaxado. A distribución é estritamente heteroxénea e respecta o principio de igualdade de oportunidades.</p>
-      </div>
+      <div class="criterio-card"><h4>1. Equilibrio por sexo — Coeducación</h4><p>Os grupos constitúense de forma mixta e equilibrada para favorecer a coeducación e a aprendizaxe cooperativa, evitando calquera discriminación por razón de sexo. Dado que o total de nenos (19) e nenas (15) é impar, a diferenza máxima dun alumno/a por grupo é inevitable e admisible.</p></div>
+      <div class="criterio-card"><h4>2. Equilibrio por mes de nacemento</h4><p>Para evitar desigualdades madurativas, distribuíuse o alumnado de xeito que cada grupo teña unha representación proporcional dos catro trimestres do ano. Isto garante que ningún grupo concentre excesivamente alumnado máis maduro ou máis novo.</p></div>
+      <div class="criterio-card"><h4>3. Distribución de alumnado inmigrante e de etnia xitana</h4><p>O alumnado de etnia xitana (2 alumnos) e o alumnado inmigrante (2 alumnos) distribuíuse equitativamente, con un representante de cada colectivo en cada grupo, favorecendo a integración e a diversidade cultural en ambas as dúas aulas.</p></div>
+      <div class="criterio-card"><h4>4. Agrupamento heteroxéneo e non discriminatorio</h4><p>En ningún caso se realizou clasificación por coñecementos, nivel intelectual ou rendemento. Non se constituíron grupos de recuperación nin de alumnado avantaxado. A distribución é estritamente heteroxénea e respecta o principio de igualdade de oportunidades.</p></div>
     </div>
-
-    <!-- NOTA CRITERIO ALFABÉTICO -->
-    <div style="background:white;border-radius:5px;padding:14px 18px;border-left:4px solid var(--verde);box-shadow:0 1px 4px rgba(0,0,0,0.06);margin-bottom:22px;">
-      <h4 style="font-weight:600;font-size:0.85rem;color:var(--morado);margin-bottom:4px;">Nota sobre o criterio de orde alfabética</h4>
-      <p style="font-size:0.8rem;color:#555;line-height:1.5;">As NOF do centro establecen como último criterio de distribución a orde alfabética de apelido (A–L ao grupo A, M–Z ao grupo B). Non obstante, o propio anexo indica que os criterios se aplican por orde de prioridade. Dado que a aplicación estrita do criterio alfabético entraría en conflito cos criterios de maior rango — especialmente o equilibrio por sexo, por mes de nacemento e a distribución equitativa do alumnado inmigrante e de etnia xitana —, o equipo directivo decidiu prescindir deste criterio en favor dos anteriores, tal e como permite e prevé a propia normativa. A distribución resultante cumpre íntegramente con todos os criterios prioritarios.</p>
+    <div style="background:white;border-radius:5px;padding:14px 18px;border-left:4px solid var(--verde);box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:22px;">
+      <h4 style="font-weight:600;font-size:.85rem;color:var(--morado);margin-bottom:4px;">Nota sobre o criterio de orde alfabética</h4>
+      <p style="font-size:.8rem;color:#555;line-height:1.5;">As NOF do centro establecen como último criterio de distribución a orde alfabética de apelido (A–L ao grupo A, M–Z ao grupo B). Dado que a aplicación estrita do criterio alfabético entraría en conflito cos criterios de maior rango — especialmente o equilibrio por sexo, por mes de nacemento e a distribución equitativa do alumnado inmigrante e de etnia xitana —, o equipo directivo decidiu prescindir deste criterio en favor dos anteriores, tal e como permite e prevé a propia normativa. A distribución resultante cumpre íntegramente con todos os criterios prioritarios.</p>
     </div>
-
-    <!-- TABLA COMPARATIVA -->
     <div class="comparativa">
-      <table>
-        <thead>
-          <tr>
-            <th>Criterio</th>
-            <th>Grupo A</th>
-            <th>Grupo B</th>
-            <th>Equilibrio</th>
-          </tr>
-        </thead>
+      <table id="tabla-comparativa">
+        <thead><tr><th>Criterio</th><th>Grupo A</th><th>Grupo B</th><th>Equilibrio</th></tr></thead>
         <tbody>
-          <tr><td>Total alumnado</td><td class="val-a">17</td><td class="val-b">17</td><td class="ok">✓ Igual</td></tr>
-          <tr><td>Nenos / Nenas</td><td class="val-a">9 nenos · 8 nenas</td><td class="val-b">10 nenos · 7 nenas</td><td class="ok">✓ Dif. 1</td></tr>
-          <tr><td>Trimestre 1 (xan–mar)</td><td class="val-a">4</td><td class="val-b">3</td><td class="ok">✓ Dif. 1</td></tr>
-          <tr><td>Trimestre 2 (abr–xuñ)</td><td class="val-a">7</td><td class="val-b">8</td><td class="ok">✓ Dif. 1</td></tr>
-          <tr><td>Trimestre 3 (xul–set)</td><td class="val-a">3</td><td class="val-b">2</td><td class="ok">✓ Dif. 1</td></tr>
-          <tr><td>Trimestre 4 (out–dec)</td><td class="val-a">3</td><td class="val-b">4</td><td class="ok">✓ Dif. 1</td></tr>
-          <tr><td>Alumnado etnia xitana</td><td class="val-a">1</td><td class="val-b">1</td><td class="ok">✓ Igual</td></tr>
-          <tr><td>Alumnado inmigrante</td><td class="val-a">1</td><td class="val-b">1</td><td class="ok">✓ Igual</td></tr>
+          <tr><td>Total alumnado</td><td class="val-a" id="cmp-a-total">17</td><td class="val-b" id="cmp-b-total">17</td><td id="cmp-eq-total" class="ok">✓ Igual</td></tr>
+          <tr><td>Nenos / Nenas</td><td class="val-a" id="cmp-a-sex">9 nenos · 8 nenas</td><td class="val-b" id="cmp-b-sex">10 nenos · 7 nenas</td><td id="cmp-eq-sex" class="ok">✓ Dif. 1</td></tr>
+          <tr><td>Trimestre 1 (xan–mar)</td><td class="val-a" id="cmp-a-t1">4</td><td class="val-b" id="cmp-b-t1">3</td><td id="cmp-eq-t1" class="ok">✓ Dif. 1</td></tr>
+          <tr><td>Trimestre 2 (abr–xuñ)</td><td class="val-a" id="cmp-a-t2">7</td><td class="val-b" id="cmp-b-t2">8</td><td id="cmp-eq-t2" class="ok">✓ Dif. 1</td></tr>
+          <tr><td>Trimestre 3 (xul–set)</td><td class="val-a" id="cmp-a-t3">3</td><td class="val-b" id="cmp-b-t3">2</td><td id="cmp-eq-t3" class="ok">✓ Dif. 1</td></tr>
+          <tr><td>Trimestre 4 (out–dec)</td><td class="val-a" id="cmp-a-t4">3</td><td class="val-b" id="cmp-b-t4">4</td><td id="cmp-eq-t4" class="ok">✓ Dif. 1</td></tr>
+          <tr><td>Alumnado etnia xitana</td><td class="val-a" id="cmp-a-gitano">1</td><td class="val-b" id="cmp-b-gitano">1</td><td id="cmp-eq-gitano" class="ok">✓ Igual</td></tr>
+          <tr><td>Alumnado inmigrante</td><td class="val-a" id="cmp-a-inm">1</td><td class="val-b" id="cmp-b-inm">1</td><td id="cmp-eq-inm" class="ok">✓ Igual</td></tr>
         </tbody>
       </table>
     </div>
   </div>
 
-  <!-- PIE -->
   <div class="footer">
     <span class="accent">CEIPP Monforte de Lemos</span>
     <span>4º Educación Infantil · Curso 2026–27</span>
     <span>Documento interno · Consello Escolar</span>
   </div>
-
 </div>
-<button class="print-btn" onclick="window.print()">🖨</body>#xFE0E;</body>nbsp;Imprimir</button>
 
+<div id="toast"></div>
+<button class="print-btn" onclick="window.print()">🖨&#xFE0E;&nbsp;Imprimir</button>
+
+<script>
+  let dragSrc = null;
+
+  function getStats(tbodyId) {
+    const rows = document.querySelectorAll('#' + tbodyId + ' tr');
+    const s = { total:0, nenos:0, nenas:0, t1:0, t2:0, t3:0, t4:0, gitano:0, gitana:0, inmigrante:0 };
+    rows.forEach(r => {
+      s.total++;
+      if (r.dataset.sex === 'N') s.nenos++; else s.nenas++;
+      s['t' + r.dataset.trim]++;
+      if (r.dataset.obs === 'gitano')     s.gitano++;
+      if (r.dataset.obs === 'gitana')     s.gitana++;
+      if (r.dataset.obs === 'inmigrante') s.inmigrante++;
+    });
+    s.gitanos = s.gitano + s.gitana;
+    return s;
+  }
+
+  function eqCell(a, b, tipo) {
+    const diff = Math.abs(a - b);
+    if (tipo === 'igual') {
+      return diff === 0
+        ? ['ok', '✓ Igual']
+        : ['warn-cell', '⚠ Dif. ' + diff];
+    }
+    return diff <= 1
+      ? ['ok', '✓ Dif. ' + diff]
+      : ['warn-cell', '⚠ Dif. ' + diff];
+  }
+
+  function updateAll() {
+    const a = getStats('tbody-a');
+    const b = getStats('tbody-b');
+
+    // subtitles
+    document.getElementById('subtitle-a').textContent = a.total + ' alumnos/as';
+    document.getElementById('subtitle-b').textContent = b.total + ' alumnos/as';
+
+    // pills A
+    const paNenos = document.getElementById('pill-a-nenos');
+    const paNenas = document.getElementById('pill-a-nenas');
+    paNenos.textContent = a.nenos + ' nenos';
+    paNenas.textContent = a.nenas + ' nenas';
+    ['t1','t2','t3','t4'].forEach(t => {
+      const el = document.getElementById('pill-a-' + t);
+      el.textContent = t.toUpperCase() + ': ' + a[t];
+    });
+
+    // pills B
+    document.getElementById('pill-b-nenos').textContent = b.nenos + ' nenos';
+    document.getElementById('pill-b-nenas').textContent = b.nenas + ' nenas';
+    ['t1','t2','t3','t4'].forEach(t => {
+      const el = document.getElementById('pill-b-' + t);
+      el.textContent = t.toUpperCase() + ': ' + b[t];
+    });
+
+    // warn pills
+    [['pill-a-nenos','pill-b-nenos',a.nenos,b.nenos],
+     ['pill-a-nenas','pill-b-nenas',a.nenas,b.nenas],
+     ['pill-a-t1','pill-b-t1',a.t1,b.t1],
+     ['pill-a-t2','pill-b-t2',a.t2,b.t2],
+     ['pill-a-t3','pill-b-t3',a.t3,b.t3],
+     ['pill-a-t4','pill-b-t4',a.t4,b.t4]
+    ].forEach(([idA,idB,va,vb]) => {
+      const diff = Math.abs(va-vb);
+      const warn = diff > 1;
+      document.getElementById(idA).classList.toggle('warn', warn);
+      document.getElementById(idB).classList.toggle('warn', warn);
+    });
+
+    // comparativa
+    document.getElementById('cmp-a-total').textContent = a.total;
+    document.getElementById('cmp-b-total').textContent = b.total;
+    document.getElementById('cmp-a-sex').textContent   = a.nenos + ' nenos · ' + a.nenas + ' nenas';
+    document.getElementById('cmp-b-sex').textContent   = b.nenos + ' nenos · ' + b.nenas + ' nenas';
+    ['t1','t2','t3','t4'].forEach(t => {
+      document.getElementById('cmp-a-' + t).textContent = a[t];
+      document.getElementById('cmp-b-' + t).textContent = b[t];
+    });
+    document.getElementById('cmp-a-gitano').textContent = a.gitanos;
+    document.getElementById('cmp-b-gitano').textContent = b.gitanos;
+    document.getElementById('cmp-a-inm').textContent    = a.inmigrante;
+    document.getElementById('cmp-b-inm').textContent    = b.inmigrante;
+
+    // equilibrio cells
+    const checks = [
+      ['cmp-eq-total',  a.total,    b.total,    'igual'],
+      ['cmp-eq-sex',    a.nenos,    b.nenos,    'dif'],  // check nenos diff (1 acceptable)
+      ['cmp-eq-t1',     a.t1,       b.t1,       'dif'],
+      ['cmp-eq-t2',     a.t2,       b.t2,       'dif'],
+      ['cmp-eq-t3',     a.t3,       b.t3,       'dif'],
+      ['cmp-eq-t4',     a.t4,       b.t4,       'dif'],
+      ['cmp-eq-gitano', a.gitanos,  b.gitanos,  'igual'],
+      ['cmp-eq-inm',    a.inmigrante, b.inmigrante, 'igual'],
+    ];
+    checks.forEach(([id, va, vb, tipo]) => {
+      const [cls, txt] = eqCell(va, vb, tipo);
+      const el = document.getElementById(id);
+      el.className = cls;
+      if (id === 'cmp-eq-sex') {
+        const sexDiff = Math.abs(a.nenos - b.nenos);
+        const [c2, t2] = sexDiff <= 1 ? ['ok','✓ Dif. ' + sexDiff] : ['warn-cell','⚠ Dif. ' + sexDiff];
+        el.className = c2; el.textContent = t2;
+      } else {
+        el.textContent = txt;
+      }
+    });
+
+    // stat-por-grupo
+    if (a.total === b.total) {
+      document.getElementById('stat-por-grupo').textContent = a.total;
+    } else {
+      document.getElementById('stat-por-grupo').textContent = a.total + '/' + b.total;
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function initDrag() {
+    document.querySelectorAll('tbody tr').forEach(row => {
+      row.addEventListener('dragstart', e => {
+        dragSrc = row;
+        setTimeout(() => row.classList.add('dragging'), 0);
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      row.addEventListener('dragend', () => {
+        row.classList.remove('dragging');
+        document.querySelectorAll('tr.drag-over').forEach(r => r.classList.remove('drag-over'));
+        dragSrc = null;
+      });
+      row.addEventListener('dragover', e => {
+        e.preventDefault();
+        if (dragSrc && dragSrc !== row) {
+          document.querySelectorAll('tr.drag-over').forEach(r => r.classList.remove('drag-over'));
+          row.classList.add('drag-over');
+        }
+      });
+      row.addEventListener('dragleave', () => {
+        row.classList.remove('drag-over');
+      });
+      row.addEventListener('drop', e => {
+        e.preventDefault();
+        row.classList.remove('drag-over');
+        if (!dragSrc || dragSrc === row) return;
+
+        const srcTbody  = dragSrc.parentElement;
+        const destTbody = row.parentElement;
+
+        // swap the two rows between their respective tbodies
+        const srcNext  = dragSrc.nextSibling;
+        const destNext = row.nextSibling;
+
+        srcTbody.insertBefore(row, srcNext);
+        destTbody.insertBefore(dragSrc, destNext);
+
+        // flash animation
+        [dragSrc, row].forEach(r => {
+          r.style.transition = 'background .05s';
+          r.style.background = '#bbf7d0';
+          setTimeout(() => { r.style.background = ''; r.style.transition = ''; }, 600);
+        });
+
+        const nameA = dragSrc.querySelector('td').textContent;
+        const nameB = row.querySelector('td').textContent;
+        showToast('↔ ' + nameA.split(' ')[0] + ' ⇄ ' + nameB.split(' ')[0]);
+
+        updateAll();
+      });
+    });
+  }
+
+  initDrag();
+  updateAll();
+</script>
 </body>
 </html>
